@@ -139,6 +139,274 @@
       transform: scaleX(-1) rotate(-5deg);
     }
 
+    .hero-scene {
+      position: absolute;
+      right: 26px;
+      bottom: 0;
+      z-index: 1;
+      width: 500px;
+      height: 236px;
+      opacity: 1;
+    }
+
+    .judges-table {
+      position: absolute;
+      right: 18px;
+      bottom: 0;
+      width: 430px;
+      height: 62px;
+      border: 3px solid #1f3526;
+      border-bottom: 0;
+      border-radius: 38px 38px 4px 4px;
+      background: #d9ad6c;
+      box-shadow: inset 0 10px 0 rgb(255 239 199 / 35%), 0 12px 20px rgb(23 43 30 / 22%);
+    }
+
+    .judges-table::before {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: -28px;
+      height: 30px;
+      border-radius: 0 0 18px 18px;
+      background: #b98748;
+      content: "";
+    }
+
+    .judge {
+      position: absolute;
+      bottom: 57px;
+      width: 86px;
+      height: 145px;
+    }
+
+    .judge.one { left: 66px; }
+    .judge.two { left: 177px; }
+    .judge.three { left: 288px; }
+
+    .judge-head {
+      position: absolute;
+      top: 18px;
+      left: 23px;
+      z-index: 3;
+      width: 50px;
+      height: 58px;
+      border: 3px solid #3a3429;
+      border-radius: 48% 48% 44% 44%;
+      background: #ddb58c;
+      box-shadow: inset 8px 0 0 rgb(255 255 255 / 10%);
+    }
+
+    .judge.two .judge-head { background: #c98f66; }
+    .judge.three .judge-head { background: #b97958; }
+
+    .judge-head::before {
+      position: absolute;
+      top: -13px;
+      left: -7px;
+      width: 58px;
+      height: 24px;
+      border-radius: 50% 50% 35% 35%;
+      background: #514238;
+      content: "";
+    }
+
+    .judge.two .judge-head::before { height: 19px; border-radius: 45%; background: #2f3028; }
+    .judge.three .judge-head::before { height: 20px; border-radius: 50% 50% 20% 20%; background: #e4ded0; }
+
+    .judge-head::after {
+      position: absolute;
+      top: 27px;
+      left: 13px;
+      width: 20px;
+      height: 8px;
+      border-bottom: 2px solid #5f493b;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .judge-body {
+      position: absolute;
+      bottom: 0;
+      left: 10px;
+      width: 76px;
+      height: 94px;
+      border: 3px solid #26372d;
+      border-bottom: 0;
+      border-radius: 38px 38px 8px 8px;
+      background: #f4ede0;
+    }
+
+    .judge.two .judge-body { background: #9bb2a1; }
+    .judge.three .judge-body { background: #e9cf90; }
+
+    .judge-body::before {
+      position: absolute;
+      top: 0;
+      left: 28px;
+      width: 16px;
+      height: 62px;
+      border-right: 2px solid rgb(38 55 45 / 18%);
+      border-left: 2px solid rgb(38 55 45 / 18%);
+      content: "";
+    }
+
+    .score-card {
+      position: absolute;
+      right: -26px;
+      bottom: 48px;
+      z-index: 5;
+      display: grid;
+      width: 48px;
+      height: 60px;
+      place-items: center;
+      border: 3px solid #26372d;
+      border-radius: 8px;
+      background: #fffefa;
+      color: #355b42;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      box-shadow: 0 7px 12px rgb(27 48 35 / 16%);
+      transform: rotate(7deg);
+    }
+
+    .judge.one .score-card { right: -18px; transform: rotate(-8deg); }
+    .judge.three .score-card { right: -34px; transform: rotate(9deg); }
+
+    .measurement-platform {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      z-index: 7;
+      width: 152px;
+      height: 25px;
+      border: 3px solid #26372d;
+      border-radius: 10px 10px 4px 4px;
+      background: #f1c778;
+      box-shadow: 0 8px 12px rgb(27 48 35 / 20%);
+    }
+
+    .measuring-dog {
+      position: absolute;
+      left: 17px;
+      bottom: 27px;
+      z-index: 8;
+      width: 128px;
+      height: 66px;
+    }
+
+    .dog-body {
+      position: absolute;
+      left: 23px;
+      bottom: 7px;
+      width: 86px;
+      height: 43px;
+      border: 3px solid #5a3b24;
+      border-radius: 55% 48% 42% 48%;
+      background: #9a5d32;
+      box-shadow: inset 12px 7px 0 rgb(231 169 105 / 24%);
+    }
+
+    .dog-head {
+      position: absolute;
+      left: 0;
+      bottom: 25px;
+      z-index: 2;
+      width: 42px;
+      height: 43px;
+      border: 3px solid #5a3b24;
+      border-radius: 52% 42% 48% 52%;
+      background: #a96a3d;
+    }
+
+    .dog-head::before {
+      position: absolute;
+      left: 8px;
+      bottom: 4px;
+      width: 14px;
+      height: 11px;
+      border-radius: 50%;
+      background: #d9a979;
+      content: "";
+    }
+
+    .dog-head::after {
+      position: absolute;
+      left: -8px;
+      bottom: 15px;
+      width: 16px;
+      height: 13px;
+      border: 3px solid #5a3b24;
+      border-radius: 70% 20% 70% 30%;
+      background: #2f2a24;
+      content: "";
+    }
+
+    .dog-ear {
+      position: absolute;
+      top: -13px;
+      left: 10px;
+      width: 17px;
+      height: 31px;
+      border: 3px solid #5a3b24;
+      border-radius: 65% 35% 60% 40%;
+      background: #6f4529;
+      transform: rotate(-12deg);
+      transform-origin: bottom;
+    }
+
+    .dog-tail {
+      position: absolute;
+      right: -11px;
+      bottom: 28px;
+      width: 32px;
+      height: 13px;
+      border: 3px solid #5a3b24;
+      border-left: 0;
+      border-radius: 0 80% 80% 0;
+      background: #966039;
+      transform: rotate(-18deg);
+    }
+
+    .dog-leg {
+      position: absolute;
+      bottom: -11px;
+      width: 15px;
+      height: 25px;
+      border: 3px solid #5a3b24;
+      border-top: 0;
+      border-radius: 0 0 7px 7px;
+      background: #9a5d32;
+    }
+
+    .dog-leg.front { left: 16px; }
+    .dog-leg.back { right: 12px; }
+
+    .ruler {
+      position: absolute;
+      left: 0;
+      bottom: 8px;
+      z-index: 9;
+      width: 26px;
+      height: 112px;
+      border: 3px solid #26372d;
+      border-radius: 7px 7px 3px 3px;
+      background:
+        repeating-linear-gradient(to top, transparent 0 9px, #26372d 9px 11px),
+        #fff3c7;
+    }
+
+    .ruler::after {
+      position: absolute;
+      right: 2px;
+      bottom: 16px;
+      width: 14px;
+      height: 26px;
+      border-right: 2px solid #26372d;
+      content: "";
+    }
+
     main { padding: 36px 0 54px; }
 
     .section-heading {
@@ -328,6 +596,8 @@
       .layout { grid-template-columns: 1fr; }
       .form-card { order: -1; }
       .hero { min-height: 235px; }
+      .hero-scene { right: -100px; opacity: .58; }
+      .hero-copy { max-width: 72%; }
     }
 
     @media (max-width: 520px) {
@@ -337,6 +607,8 @@
       .event-tag { padding: 7px 9px; font-size: .65rem; }
       .hero { min-height: 215px; padding: 30px 22px; border-radius: 20px; }
       .hero-dog { margin-right: -6px; margin-left: 0; font-size: 4.4rem; }
+      .hero-scene { right: -205px; bottom: -12px; transform: scale(.78); transform-origin: bottom right; opacity: .55; }
+      .hero-copy { max-width: 78%; }
       .hero-copy > p:last-child { max-width: 300px; font-size: .87rem; }
       main { padding-top: 28px; }
       .section-heading { align-items: start; }
@@ -364,7 +636,34 @@
         <h1 id="page-title">Che vinca<br>il più bello!</h1>
         <p>Altezza, portamento e tanto fascino: segui i punteggi e scopri chi conquisterà il podio.</p>
       </div>
-      <div class="hero-dog" aria-hidden="true">🐕</div>
+      <div class="hero-scene" aria-hidden="true">
+        <div class="judge one">
+          <div class="judge-head"></div>
+          <div class="judge-body"></div>
+          <div class="score-card">9</div>
+        </div>
+        <div class="judge two">
+          <div class="judge-head"></div>
+          <div class="judge-body"></div>
+          <div class="score-card">10</div>
+        </div>
+        <div class="judge three">
+          <div class="judge-head"></div>
+          <div class="judge-body"></div>
+          <div class="score-card">8</div>
+        </div>
+        <div class="judges-table"></div>
+        <div class="ruler"></div>
+        <div class="measuring-dog">
+          <div class="dog-head"><div class="dog-ear"></div></div>
+          <div class="dog-body">
+            <div class="dog-leg front"></div>
+            <div class="dog-leg back"></div>
+          </div>
+          <div class="dog-tail"></div>
+        </div>
+        <div class="measurement-platform"></div>
+      </div>
     </section>
 
     <main>
