@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ed">
+  <title>Gara dei Bassotti — Classifica</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #292b23;
+      --muted: #77786d;
+      --paper: #f8f5ed;
+      --card: #fffefa;
+      --line: #e9e4d8;
+      --green: #355b42;
+      --green-dark: #24432f;
+      --orange: #e48c52;
+      --gold: #f2cf76;
+      --shadow: 0 16px 42px rgb(52 48 34 / 8%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 90% 0%, rgb(242 207 118 / 18%), transparent 30rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green-dark);
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--green);
+      color: white;
+      font-size: 21px;
+    }
+
+    .event-tag {
+      padding: 8px 13px;
+      border: 1px solid #e8dfc7;
+      border-radius: 999px;
+      background: #fffaf0;
+      color: #74552c;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 260px;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 40px clamp(24px, 6vw, 68px);
+      border-radius: 28px;
+      background: var(--green);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: 12%;
+      bottom: -155px;
+      width: 340px;
+      height: 340px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgb(255 255 255 / 4%), 0 0 0 78px rgb(255 255 255 / 4%);
+      content: "";
+    }
+
+    .hero-copy { position: relative; z-index: 1; max-width: 610px; }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #f2cf76;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1;
+    }
+
+    .hero-copy > p:last-child {
+      max-width: 500px;
+      margin: 18px 0 0;
+      color: #e1e9dd;
+      font-size: 1rem;
+    }
+
+    .hero-dog {
+      position: relative;
+      z-index: 1;
+      margin: 0 3% 0 20px;
+      font-size: clamp(5rem, 11vw, 8.5rem);
+      filter: drop-shadow(0 10px 12px rgb(0 0 0 / 15%));
+      transform: scaleX(-1) rotate(-5deg);
+    }
+
+    main { padding: 36px 0 54px; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+    }
+
+    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
+
+    .count-pill {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #eeece3;
+      color: #5b5d51;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      align-items: start;
+      gap: 22px;
+    }
+
+    .card {
+      border: 1px solid rgb(67 65 51 / 7%);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: 0 7px 24px rgb(52 48 34 / 4%);
+    }
+
+    .leaderboard { overflow: hidden; }
+
+    .leaderboard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 19px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .leaderboard-head h3, .form-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .leaderboard-head span { color: var(--muted); font-size: .8rem; }
+
+    .empty-state {
+      padding: 46px 24px 50px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-state .empty-dog { display: block; margin-bottom: 12px; font-size: 2.6rem; }
+    .empty-state strong { display: block; margin-bottom: 4px; color: var(--ink); }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      padding: 12px 16px;
+      background: #faf8f2;
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    td { padding: 15px 16px; border-top: 1px solid #f0ede5; font-size: .88rem; white-space: nowrap; }
+    th:first-child, td:first-child { padding-left: 22px; }
+    th:last-child, td:last-child { padding-right: 22px; }
+
+    .dog-name { display: flex; align-items: center; gap: 10px; font-weight: 750; }
+    .dog-avatar {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 12px;
+      background: #f3ead4;
+      font-size: 18px;
+    }
+    .rank { color: var(--muted); font-weight: 750; }
+    .rank.first { color: #9c701b; }
+    .score { font-variant-numeric: tabular-nums; }
+    .average { color: var(--green-dark); font-size: 1rem; font-weight: 850; }
+    .total { color: var(--muted); }
+
+    .delete-button {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #8c8a80;
+      font-size: 1.1rem;
+    }
+    .delete-button:hover { background: #f8e9e5; color: #a84735; }
+
+    .form-card { padding: 22px; }
+    .form-title { margin-bottom: 4px; }
+    .form-intro { margin: 0 0 20px; color: var(--muted); font-size: .84rem; }
+    .field { margin-bottom: 15px; }
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      color: #46473f;
+      font-size: .79rem;
+      font-weight: 750;
+    }
+    .field input {
+      width: 100%;
+      min-height: 43px;
+      padding: 9px 11px;
+      border: 1px solid #dedbd1;
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgb(53 91 66 / 12%); }
+    .field input::placeholder { color: #a4a297; }
+    .field-hint { display: block; margin-top: 5px; color: var(--muted); font-size: .72rem; }
+
+    .score-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .score-fields .field { min-width: 0; }
+
+    .submit-button {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 3px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      transition: background .15s, transform .15s;
+    }
+    .submit-button:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .submit-button:focus-visible, .delete-button:focus-visible { outline: 3px solid #dfaa4a; outline-offset: 2px; }
+
+    .rules {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 12px;
+      background: #f5f2e9;
+      color: #646459;
+      font-size: .76rem;
+    }
+    .rules-icon { font-size: 1rem; }
+    .rules strong { color: #41443a; }
+
+    .form-message { min-height: 1.2em; margin: 10px 0 0; color: #a84735; font-size: .78rem; }
+
+    .footer-note {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: .75rem;
+      text-align: center;
+    }
+
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+      .form-card { order: -1; }
+      .hero { min-height: 235px; }
+    }
+
+    @media (max-width: 520px) {
+      .page { width: min(100% - 24px, 1120px); }
+      header { padding: 16px 0; }
+      .brand { font-size: .77rem; }
+      .event-tag { padding: 7px 9px; font-size: .65rem; }
+      .hero { min-height: 215px; padding: 30px 22px; border-radius: 20px; }
+      .hero-dog { margin-right: -6px; margin-left: 0; font-size: 4.4rem; }
+      .hero-copy > p:last-child { max-width: 300px; font-size: .87rem; }
+      main { padding-top: 28px; }
+      .section-heading { align-items: start; }
+      .count-pill { margin-top: 5px; }
+      .leaderboard-head { padding: 16px; }
+      th { padding: 10px 12px; }
+      td { padding: 12px; }
+      th:first-child, td:first-child { padding-left: 16px; }
+      th:last-child, td:last-child { padding-right: 16px; }
+      .dog-name { gap: 7px; }
+      .dog-avatar { width: 30px; height: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">🐾</span> LA GARA DEI BASSOTTI</div>
+      <div class="event-tag">Ci vediamo a luglio</div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Una zampa alla volta, verso la vittoria</p>
+        <h1 id="page-title">Che vinca<br>il più bello!</h1>
+        <p>Altezza, portamento e tanto fascino: segui i punteggi e scopri chi conquisterà il podio.</p>
+      </div>
+      <div class="hero-dog" aria-hidden="true">🐕</div>
+    </section>
+
+    <main>
+      <div class="section-heading">
+        <div>
+          <h2>La classifica</h2>
+          <p>Il punteggio medio più alto porta alla vittoria.</p>
+        </div>
+        <span class="count-pill" id="dog-count">0 bassotti</span>
+      </div>
+
+      <div class="layout">
+        <section class="card leaderboard" aria-labelledby="leaderboard-title">
+          <div class="leaderboard-head">
+            <h3 id="leaderboard-title">🏆 Classifica ufficiale</h3>
+            <span>Ordinata per media</span>
+          </div>
+          <div id="leaderboard-content" aria-live="polite"></div>
+        </section>
+
+        <aside class="card form-card">
+          <h3 class="form-title">Aggiungi un concorrente</h3>
+          <p class="form-intro">Inserisci i dati e i voti assegnati dalla giuria.</p>
+          <form id="dog-form">
+            <div class="field">
+              <label for="dog-name">Nome del bassotto</label>
+              <input id="dog-name" name="name" type="text" maxlength="40" placeholder="Es. Teo" required>
+            </div>
+            <div class="field">
+              <label for="dog-height">Altezza al garrese (cm)</label>
+              <input id="dog-height" name="height" type="number" min="10" max="60" step="0.1" placeholder="Es. 25" required>
+              <span class="field-hint">Misurazione del bassotto in centimetri.</span>
+            </div>
+            <div class="score-fields">
+              <div class="field">
+                <label for="height-score">Voto altezza</label>
+                <input id="height-score" name="heightScore" type="number" min="1" max="10" step="1" placeholder="1–10" required>
+              </div>
+              <div class="field">
+                <label for="beauty-score">Voto bellezza</label>
+                <input id="beauty-score" name="beautyScore" type="number" min="1" max="10" step="1" placeholder="1–10" required>
+              </div>
+            </div>
+            <button class="submit-button" type="submit">＋ Aggiungi alla gara</button>
+            <p class="form-message" id="form-message" role="status"></p>
+          </form>
+          <div class="rules">
+            <span class="rules-icon" aria-hidden="true">💡</span>
+            <span><strong>Come si calcola?</strong><br>I due voti si sommano. La media è il totale diviso per 2.</span>
+          </div>
+        </aside>
+      </div>
+      <p class="footer-note">I dati della classifica vengono salvati su questo dispositivo.</p>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "gara-bassotti-classifica";
+    const form = document.querySelector("#dog-form");
+    const content = document.querySelector("#leaderboard-content");
+    const count = document.querySelector("#dog-count");
+    const message = document.querySelector("#form-message");
+
+    function loadDogs() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const dogs = saved ? JSON.parse(saved) : [];
+        return Array.isArray(dogs) ? dogs.filter(isValidDog) : [];
+      } catch (error) {
+        console.error("Impossibile caricare la classifica salvata.", error);
+        return [];
+      }
+    }
+
+    function isValidDog(dog) {
+      return dog && typeof dog.id === "string" &&
+        typeof dog.name === "string" && Number.isFinite(dog.height) &&
+        Number.isInteger(dog.heightScore) && dog.heightScore >= 1 && dog.heightScore <= 10 &&
+        Number.isInteger(dog.beautyScore) && dog.beautyScore >= 1 && dog.beautyScore <= 10;
+    }
+
+    let dogs = loadDogs();
+
+    function saveDogs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dogs));
+        message.textContent = "";
+      } catch (error) {
+        console.error("Impossibile salvare la classifica.", error);
+        message.textContent = "Non è stato possibile salvare i dati su questo dispositivo.";
+      }
+    }
+
+    function render() {
+      const rankedDogs = [...dogs].sort((a, b) => {
+        const averageDifference = (b.heightScore + b.beautyScore) - (a.heightScore + a.beautyScore);
+        return averageDifference || a.name.localeCompare(b.name, "it");
+      });
+
+      count.textContent = `${dogs.length} ${dogs.length === 1 ? "bassotto" : "bassotti"}`;
+
+      if (rankedDogs.length === 0) {
+        content.innerHTML = `
+          <div class="empty-state">
+            <span class="empty-dog" aria-hidden="true">🐶</span>
+            <strong>La gara sta per cominciare!</strong>
+            Aggiungi il primo bassotto per inaugurare la classifica.
+          </div>`;
+        return;
+      }
+
+      const rows = rankedDogs.map((dog, index) => {
+        const total = dog.heightScore + dog.beautyScore;
+        const average = (total / 2).toFixed(1).replace(".", ",");
+        return `
+          <tr>
+            <td><span class="rank ${index === 0 ? "first" : ""}">${index === 0 ? "🥇" : `#${index + 1}`}</span></td>
+            <td><span class="dog-name"><span class="dog-avatar" aria-hidden="true">🐕</span>${escapeHtml(dog.name)}</span></td>
+            <td class="score">${dog.height.toFixed(1).replace(".", ",")} cm</td>
+            <td class="score">${dog.heightScore}/10</td>
+            <td class="score">${dog.beautyScore}/10</td>
+            <td class="score total">${total}/20</td>
+            <td class="score average">${average}</td>
+            <td><button class="delete-button" type="button" data-delete="${escapeHtml(dog.id)}" aria-label="Rimuovi ${escapeHtml(dog.name)}" title="Rimuovi">×</button></td>
+          </tr>`;
+      }).join("");
+
+      content.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Pos.</th>
+                <th scope="col">Bassotto</th>
+                <th scope="col">Altezza</th>
+                <th scope="col">Voto altezza</th>
+                <th scope="col">Voto bellezza</th>
+                <th scope="col">Totale</th>
+                <th scope="col">Media</th>
+                <th scope="col"><span class="visually-hidden">Azioni</span></th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const dog = {
+        id: crypto.randomUUID(),
+        name: String(data.get("name")).trim(),
+        height: Number(data.get("height")),
+        heightScore: Number(data.get("heightScore")),
+        beautyScore: Number(data.get("beautyScore"))
+      };
+
+      if (!dog.name || !Number.isFinite(dog.height) || dog.height < 10 || dog.height > 60 ||
+          !Number.isInteger(dog.heightScore) || dog.heightScore < 1 || dog.heightScore > 10 ||
+          !Number.isInteger(dog.beautyScore) || dog.beautyScore < 1 || dog.beautyScore > 10) {
+        message.textContent = "Controlla i dati: altezza da 10 a 60 cm e voti interi da 1 a 10.";
+        return;
+      }
+
+      dogs.push(dog);
+      saveDogs();
+      render();
+      form.reset();
+      document.querySelector("#dog-name").focus();
+    });
+
+    content.addEventListener("click", event => {
+      const button = event.target.closest("[data-delete]");
+      if (!button) return;
+      dogs = dogs.filter(dog => dog.id !== button.dataset.delete);
+      saveDogs();
+      render();
+    });
+
+    render();
+  </script>
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+  </style>
+</body>
+</html>
